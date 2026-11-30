@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="8dp"
+    android:paddingBottom="12dp">
+
+    <ImageView
+        android:id="@+id/imgPortada"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@string/portada"
+        android:src="@drawable/logo_uteq"
+        android:layout_marginStart="4dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintWidth_percent="0.48"
+        app:layout_constraintDimensionRatio="H,3:4"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/txtTitulo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/verde_titulo"
+        android:textSize="20sp"
+        android:layout_marginStart="12dp"
+        android:gravity="center"
+        tools:text="Revista Mensual UTEQ"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toEndOf="@id/imgPortada"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgFecha"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_calendario"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="4dp"
+        app:layout_constraintTop_toBottomOf="@id/txtTitulo"
+        app:layout_constraintStart_toEndOf="@id/imgPortada" />
+
+    <TextView
+        android:id="@+id/txtFecha"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/texto"
+        android:textSize="16sp"
+        android:layout_marginStart="12dp"
+        tools:text="2026-11-30"
+        app:layout_constraintTop_toTopOf="@id/imgFecha"
+        app:layout_constraintStart_toEndOf="@id/imgFecha"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageView
+        android:id="@+id/imgEnlace"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_pdf"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/txtFecha"
+        app:layout_constraintStart_toStartOf="@id/imgFecha" />
+
+    <TextView
+        android:id="@+id/txtEnlace"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textColor="@color/enlace"
+        android:textSize="14sp"
+        android:layout_marginStart="12dp"
+        tools:text="https://uteq.edu.ec"
+        app:layout_constraintTop_toTopOf="@id/imgEnlace"
+        app:layout_constraintStart_toEndOf="@id/imgEnlace"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="verde_uteq">#FF15633C</color>
+    <color name="verde_titulo">#FF4CAF50</color>
+    <color name="dorado_uteq">#FFCA9E12</color>
+    <color name="texto">#FF49454F</color>
+    <color name="enlace">#FF6750A4</color>
+    <color name="divisor">#FFDDDDDD</color>
+</resources>
