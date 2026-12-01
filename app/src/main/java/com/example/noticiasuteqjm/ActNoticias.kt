@@ -1,12 +1,15 @@
 package com.example.noticiasuteqjm
 
 import android.os.Bundle
+import android.content.res.ColorStateList
 import android.graphics.Color
+import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.SimpleAdapter
 import android.widget.TextView
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -16,6 +19,7 @@ import com.bumptech.glide.Glide
 import com.example.noticiasuteqjm.data.SupabaseManager
 import com.example.noticiasuteqjm.models.Noticia
 import com.example.noticiasuteqjm.utils.Enlace
+import com.example.noticiasuteqjm.utils.Formato
 import com.example.noticiasuteqjm.utils.SupabaseErrorHandler
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Order
@@ -28,7 +32,10 @@ import kotlinx.serialization.json.contentOrNull
 class ActNoticias : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContentView(R.layout.activity_act_noticias)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -56,7 +63,7 @@ class ActNoticias : AppCompatActivity() {
                         "categoria" to (it.categoria.orEmpty() to colorCategoria(it)),
                         "titulo" to it.titulo.orEmpty().trim(),
                         "imagen" to it.imagen.orEmpty(),
-                        "fecha" to "Publicada el: ${it.fecha_publicacion.orEmpty()}",
+                        "fecha" to Formato.fecha(it.fecha_publicacion),
                         "url" to it.url.orEmpty()
                     )
                 }
@@ -74,19 +81,23 @@ class ActNoticias : AppCompatActivity() {
                         R.id.txtCategoria -> {
                             val (nombre, color) = data as Pair<*, *>
                             (view as TextView).text = nombre as String
-                            view.setTextColor(color as Int)
+                            val fondo = color as Int
+                            view.backgroundTintList = ColorStateList.valueOf(fondo)
+                            // texto oscuro sobre colores claros, blanco sobre los oscuros
+                            val claro = ColorUtils.calculateLuminance(fondo) > 0.35
+                            view.setTextColor(if (claro) Color.BLACK else Color.WHITE)
                             true
                         }
                         R.id.imgPortada -> {
                             Glide.with(view)
                                 .load(data as String)
-                                .placeholder(R.drawable.logo_uteq)
+                                .placeholder(R.color.verde_suave)
                                 .error(R.drawable.logo_uteq)
                                 .into(view as ImageView)
                             true
                         }
                         R.id.txtEnlace -> {
-                            Enlace.mostrar(view as TextView, data as String)
+                            Enlace.asignar(view, data as String)
                             true
                         }
                         else -> false

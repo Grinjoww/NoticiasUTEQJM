@@ -8,4 +8,9 @@
     <color name="texto">#FF49454F</color>
     <color name="enlace">#FF6750A4</color>
     <color name="divisor">#FFDDDDDD</color>
+    <color name="verde_oscuro">#FF0B3D26</color>
+    <color name="fondo_app">#FFF3F6F2</color>
+    <color name="verde_suave">#FFE4F0E7</color>
+    <color name="texto_suave">#FF6B756E</color>
+    <color name="dorado">#FFE3B23C</color>
 </resources>

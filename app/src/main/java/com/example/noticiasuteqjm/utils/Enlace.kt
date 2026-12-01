@@ -3,8 +3,7 @@ package com.example.noticiasuteqjm.utils
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.graphics.Paint
-import android.widget.TextView
+import android.view.View
 import android.widget.Toast
 import androidx.core.net.toUri
 
@@ -18,9 +17,7 @@ object Enlace {
         }
     }
 
-    fun mostrar(texto: TextView, url: String) {
-        texto.text = url
-        texto.paintFlags = texto.paintFlags or Paint.UNDERLINE_TEXT_FLAG
-        texto.setOnClickListener { abrir(it.context, url) }
+    fun asignar(vista: View, url: String) {
+        vista.setOnClickListener { abrir(it.context, url) }
     }
 }

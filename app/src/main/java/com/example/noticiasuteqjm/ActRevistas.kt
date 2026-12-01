@@ -1,10 +1,12 @@
 package com.example.noticiasuteqjm
 
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.SimpleAdapter
 import android.widget.TextView
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -14,6 +16,7 @@ import com.bumptech.glide.Glide
 import com.example.noticiasuteqjm.data.SupabaseManager
 import com.example.noticiasuteqjm.models.Revista
 import com.example.noticiasuteqjm.utils.Enlace
+import com.example.noticiasuteqjm.utils.Formato
 import com.example.noticiasuteqjm.utils.SupabaseErrorHandler
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Order
@@ -23,7 +26,10 @@ import kotlinx.coroutines.launch
 class ActRevistas : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         setContentView(R.layout.activity_act_revistas)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -50,7 +56,7 @@ class ActRevistas : AppCompatActivity() {
                     mapOf(
                         "titulo" to it.titulo.orEmpty(),
                         "imagen" to it.imagen.orEmpty(),
-                        "periodo" to "Año: ${it.anio ?: "-"} Mes ${it.mes ?: "-"}",
+                        "periodo" to Formato.periodo(it.anio, it.mes),
                         "url" to it.url.orEmpty()
                     )
                 }
@@ -68,13 +74,13 @@ class ActRevistas : AppCompatActivity() {
                         R.id.imgPortada -> {
                             Glide.with(view)
                                 .load(data as String)
-                                .placeholder(R.drawable.logo_uteq)
+                                .placeholder(R.color.verde_suave)
                                 .error(R.drawable.logo_uteq)
                                 .into(view as ImageView)
                             true
                         }
                         R.id.txtEnlace -> {
-                            Enlace.mostrar(view as TextView, data as String)
+                            Enlace.asignar(view, data as String)
                             true
                         }
                         else -> false
